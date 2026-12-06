@@ -5,6 +5,7 @@
 
 export const controllers = {
   Auth: () => import('#app/controllers/auth_controller'),
+  Developer: () => import('#app/controllers/developer_controller'),
   Minecraft: () => import('#app/controllers/minecraft_controller'),
   Page: () => import('#app/controllers/page_controller'),
   event: {
@@ -25,6 +26,7 @@ export const controllers = {
     Trixium: () => import('#app/leaderboard/controllers/trixium_controller'),
   },
   staff: {
+    ApiKey: () => import('#app/staff/controllers/api_key_controller'),
     Dashboard: () => import('#app/staff/controllers/dashboard_controller'),
     Giveaway: () => import('#app/staff/controllers/giveaway_controller'),
     Role: () => import('#app/staff/controllers/role_controller'),

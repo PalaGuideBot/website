@@ -2,6 +2,7 @@ import { Link, router } from '@inertiajs/react'
 import {
   ChevronsUpDownIcon,
   HomeIcon,
+  KeyRoundIcon,
   LockKeyholeIcon,
   LogOutIcon,
   MoonIcon,
@@ -71,6 +72,12 @@ export function UserDropdownContent({ user, side, align = 'end' }: UserDropdownC
           <Link href="/profile">
             <UserIcon className="size-4" />
             <span>Profil</span>
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/developers">
+            <KeyRoundIcon className="size-4" />
+            <span>API</span>
           </Link>
         </DropdownMenuItem>
         {user.staff === true && (

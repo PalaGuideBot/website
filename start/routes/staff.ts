@@ -41,6 +41,24 @@ router
             ])
           })
           .prefix('/giveaways')
+        router
+          .group(() => {
+            router.get('/', [controllers.staff.ApiKey, 'index']).as('staff.api_keys.index')
+            router.put('/:id', [controllers.staff.ApiKey, 'update']).as('staff.api_keys.update')
+            router
+              .delete('/:id', [controllers.staff.ApiKey, 'destroy'])
+              .as('staff.api_keys.destroy')
+            router
+              .post('/:id/approve', [controllers.staff.ApiKey, 'approve'])
+              .as('staff.api_keys.approve')
+            router
+              .post('/:id/reject', [controllers.staff.ApiKey, 'reject'])
+              .as('staff.api_keys.reject')
+            router
+              .post('/:id/revoke', [controllers.staff.ApiKey, 'revoke'])
+              .as('staff.api_keys.revoke')
+          })
+          .prefix('/api-keys')
       })
       .middleware([middleware.auth(), middleware.staff()])
   })

@@ -33,6 +33,10 @@ export type ScannedRoutes = {
     'auth.callback': { paramsTuple?: []; params?: {} }
     'auth.profile': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }
+    'developers.index': { paramsTuple?: []; params?: {} }
+    'developers.keys.create': { paramsTuple?: []; params?: {} }
+    'developers.keys.regenerate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'developers.keys.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'event.index': { paramsTuple?: []; params?: {} }
     'giveaway.index': { paramsTuple?: []; params?: {} }
     'giveaway.participate': { paramsTuple?: []; params?: {} }
@@ -53,6 +57,12 @@ export type ScannedRoutes = {
     'staff.giveaways.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'staff.giveaways.draw': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'giveaway.delete_participant': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'participantId': ParamValue} }
+    'staff.api_keys.index': { paramsTuple?: []; params?: {} }
+    'staff.api_keys.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.approve': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'event_stream': { paramsTuple?: []; params?: {} }
     'subscribe': { paramsTuple?: []; params?: {} }
     'unsubscribe': { paramsTuple?: []; params?: {} }
@@ -94,12 +104,14 @@ export type ScannedRoutes = {
     'auth.callback': { paramsTuple?: []; params?: {} }
     'auth.profile': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }
+    'developers.index': { paramsTuple?: []; params?: {} }
     'event.index': { paramsTuple?: []; params?: {} }
     'giveaway.index': { paramsTuple?: []; params?: {} }
     'staff.dashboard': { paramsTuple?: []; params?: {} }
     'staff.users.index': { paramsTuple?: []; params?: {} }
     'staff.roles.index': { paramsTuple?: []; params?: {} }
     'staff.giveaways.index': { paramsTuple?: []; params?: {} }
+    'staff.api_keys.index': { paramsTuple?: []; params?: {} }
     'event_stream': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
     'informations': { paramsTuple?: []; params?: {} }
@@ -139,12 +151,14 @@ export type ScannedRoutes = {
     'auth.callback': { paramsTuple?: []; params?: {} }
     'auth.profile': { paramsTuple?: []; params?: {} }
     'auth.logout': { paramsTuple?: []; params?: {} }
+    'developers.index': { paramsTuple?: []; params?: {} }
     'event.index': { paramsTuple?: []; params?: {} }
     'giveaway.index': { paramsTuple?: []; params?: {} }
     'staff.dashboard': { paramsTuple?: []; params?: {} }
     'staff.users.index': { paramsTuple?: []; params?: {} }
     'staff.roles.index': { paramsTuple?: []; params?: {} }
     'staff.giveaways.index': { paramsTuple?: []; params?: {} }
+    'staff.api_keys.index': { paramsTuple?: []; params?: {} }
     'event_stream': { paramsTuple?: []; params?: {} }
     'home': { paramsTuple?: []; params?: {} }
     'informations': { paramsTuple?: []; params?: {} }
@@ -159,26 +173,34 @@ export type ScannedRoutes = {
   POST: {
     'stats.players.jobs': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'stats.players.search': { paramsTuple?: []; params?: {} }
+    'developers.keys.create': { paramsTuple?: []; params?: {} }
+    'developers.keys.regenerate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'giveaway.participate': { paramsTuple?: []; params?: {} }
     'minecraft.generateToken': { paramsTuple?: []; params?: {} }
     'staff.users.create': { paramsTuple?: []; params?: {} }
     'staff.roles.create': { paramsTuple?: []; params?: {} }
     'staff.giveaways.create': { paramsTuple?: []; params?: {} }
     'staff.giveaways.draw': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.approve': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'subscribe': { paramsTuple?: []; params?: {} }
     'unsubscribe': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
+    'developers.keys.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'minecraft.unlinkAccount': { paramsTuple?: []; params?: {} }
     'staff.users.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'staff.roles.destroy': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'staff.giveaways.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'giveaway.delete_participant': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'participantId': ParamValue} }
+    'staff.api_keys.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   PUT: {
     'staff.users.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'staff.roles.update': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'staff.giveaways.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'staff.api_keys.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

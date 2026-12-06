@@ -74,6 +74,14 @@ export interface ApiDefinition {
     profile: typeof routes['auth.profile']
     logout: typeof routes['auth.logout']
   }
+  developers: {
+    index: typeof routes['developers.index']
+    keys: {
+      create: typeof routes['developers.keys.create']
+      regenerate: typeof routes['developers.keys.regenerate']
+      destroy: typeof routes['developers.keys.destroy']
+    }
+  }
   event: {
     index: typeof routes['event.index']
   }
@@ -106,6 +114,14 @@ export interface ApiDefinition {
       update: typeof routes['staff.giveaways.update']
       destroy: typeof routes['staff.giveaways.destroy']
       draw: typeof routes['staff.giveaways.draw']
+    }
+    apiKeys: {
+      index: typeof routes['staff.api_keys.index']
+      update: typeof routes['staff.api_keys.update']
+      destroy: typeof routes['staff.api_keys.destroy']
+      approve: typeof routes['staff.api_keys.approve']
+      reject: typeof routes['staff.api_keys.reject']
+      revoke: typeof routes['staff.api_keys.revoke']
     }
   }
   eventStream: typeof routes['event_stream']
