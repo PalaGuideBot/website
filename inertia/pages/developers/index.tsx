@@ -113,9 +113,10 @@ function DocumentationCard({ scopes }: { scopes: ApiKeyScope[] }) {
           </pre>
         </div>
         <p className="text-muted-foreground">
-          Chaque clé a une limite de requêtes. Les en-têtes <code>X-RateLimit-Limit</code>,{' '}
-          <code>X-RateLimit-Remaining</code> et <code>X-RateLimit-Reset</code> indiquent votre
-          quota. Au-delà, l'API répond <code>429</code> avec un en-tête <code>Retry-After</code>.
+          Chaque clé a une limite de requêtes. Les en-têtes <code>X-RateLimit-Limit</code> et{' '}
+          <code>X-RateLimit-Remaining</code> indiquent votre quota. Au-delà, l'API répond{' '}
+          <code>429</code> avec les en-têtes <code>Retry-After</code> (en secondes) et{' '}
+          <code>X-RateLimit-Reset</code>.
         </p>
       </CardContent>
     </Card>
