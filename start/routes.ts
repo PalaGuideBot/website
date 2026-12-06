@@ -1,4 +1,5 @@
 import '#start/routes/auth'
+import '#start/routes/developer'
 import '#start/routes/event'
 import '#start/routes/leaderboard'
 import '#start/routes/minecraft'

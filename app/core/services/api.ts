@@ -31,6 +31,13 @@ import {
   trixiumValidators as leaderboardTrixiumValidators,
   validators as leaderboardValidators,
 } from '#leaderboard/validators/leaderboard_validator'
+import {
+  type ApiKeyStatus,
+  apiKeyScopesValidator,
+  apiKeysValidator,
+  apiKeyValidator,
+  generatedApiKeyValidator,
+} from '#staff/validators/api_key_validator'
 import { usageStatisticsValidator } from '#staff/validators/staff_validator'
 import {
   userRolesValidator,
@@ -67,6 +74,14 @@ const client = ky.create({
   headers: { Authorization: `Bearer ${env.get('API_KEY')}`, Accept: 'application/json' },
   timeout: 50000,
 })
+
+const apiKeyErrorMessages: Record<string, string> = {
+  E_API_KEY_LIMIT: 'Vous avez déjà 3 demandes en attente ou clés actives',
+  E_API_KEY_ALREADY_APPROVED: 'Cette clé est déjà approuvée',
+  E_API_KEY_NOT_PENDING: 'Seule une demande en attente peut être refusée',
+  E_API_KEY_NOT_APPROVED: "Cette clé n'est pas approuvée",
+  E_API_KEY_NOT_FOUND: 'Clé introuvable',
+}
 
 export class ApiService {
   async getPlayer(username: string, options?: { from?: string; to?: string } | null) {
@@ -752,5 +767,136 @@ export class ApiService {
         status: 500,
       })
     }
+  }
+
+  /* Public API keys */
+
+  async getApiKeys(filters: { status?: ApiKeyStatus; discordId?: string } = {}) {
+    try {
+      const searchParams = Object.fromEntries(
+        Object.entries(filters).filter(([, value]) => value !== undefined)
+      ) as Record<string, string>
+      const response = await client.get('api-keys', { searchParams })
+      return apiKeysValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to retrieve API keys')
+    }
+  }
+
+  async getApiKeyScopes() {
+    try {
+      const response = await client.get('api-keys/scopes')
+      return apiKeyScopesValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to retrieve API key scopes')
+    }
+  }
+
+  async createApiKey(payload: {
+    discordId: string
+    username: string
+    name: string
+    description: string
+    website?: string | null
+  }) {
+    try {
+      const response = await client.post('api-keys', { json: payload })
+      return apiKeyValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to create API key request')
+    }
+  }
+
+  async updateApiKey(
+    id: string,
+    payload: {
+      name?: string
+      description?: string
+      scopes?: string[]
+      rateLimit?: { max: number; window: number }
+    }
+  ) {
+    try {
+      const response = await client.put(`api-keys/${id}`, { json: payload })
+      return apiKeyValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to update API key')
+    }
+  }
+
+  async approveApiKey(
+    id: string,
+    payload: { reviewedBy: string; scopes?: string[]; rateLimit?: { max: number; window: number } }
+  ) {
+    try {
+      const response = await client.post(`api-keys/${id}/approve`, { json: payload })
+      return apiKeyValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to approve API key')
+    }
+  }
+
+  async rejectApiKey(id: string, payload: { reviewedBy: string; reason?: string | null }) {
+    try {
+      const response = await client.post(`api-keys/${id}/reject`, { json: payload })
+      return apiKeyValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to reject API key')
+    }
+  }
+
+  async revokeApiKey(id: string, payload: { reviewedBy: string }) {
+    try {
+      const response = await client.post(`api-keys/${id}/revoke`, { json: payload })
+      return apiKeyValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to revoke API key')
+    }
+  }
+
+  /**
+   * Generate a new secret for an approved key. The plain key is only returned here.
+   * When `discordId` is given, the API checks the key belongs to this user.
+   */
+  async regenerateApiKey(id: string, discordId?: string) {
+    try {
+      const response = await client.post(`api-keys/${id}/regenerate`, { json: { discordId } })
+      return generatedApiKeyValidator.validate(await response.json())
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to generate API key')
+    }
+  }
+
+  async deleteApiKey(id: string, discordId?: string) {
+    try {
+      await client.delete(`api-keys/${id}`, {
+        searchParams: discordId ? { discordId } : {},
+      })
+    } catch (error: unknown) {
+      throw await this.#apiKeyError(error, 'Unable to delete API key')
+    }
+  }
+
+  /**
+   * Converts an API error into an Exception with a French message,
+   * using the `code` returned by the API key endpoints.
+   */
+  async #apiKeyError(error: unknown, fallback: string) {
+    if (error instanceof HTTPError) {
+      let code: string | undefined
+      try {
+        const body = (await error.response.json()) as { code?: string }
+        code = body.code
+      } catch {}
+
+      const message = (code && apiKeyErrorMessages[code]) || fallback
+
+      return new Exception(message, {
+        code: code ?? 'E_API_KEY',
+        status: error.response.status,
+      })
+    }
+
+    return new Exception(fallback, { code: 'E_API_KEY', status: 500 })
   }
 }

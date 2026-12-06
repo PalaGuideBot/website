@@ -28,6 +28,10 @@ const links = [
     title: 'Giveaways',
     url: '/staff/giveaways',
   },
+  {
+    title: 'Clés API',
+    url: '/staff/api-keys',
+  },
 ]
 
 const StaffSidebar = ({ className, ...props }: React.ComponentProps<typeof SidebarGroup>) => {

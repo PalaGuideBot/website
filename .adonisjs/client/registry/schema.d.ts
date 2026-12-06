@@ -355,6 +355,54 @@ export interface Registry {
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/controllers/auth_controller').default['logout']>>>
     }
   }
+  'developers.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/developers'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['index']>>>
+    }
+  }
+  'developers.keys.create': {
+    methods: ["POST"]
+    pattern: '/developers/keys'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#staff/validators/api_key_validator').apiKeyRequestValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#staff/validators/api_key_validator').apiKeyRequestValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['create']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['create']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'developers.keys.regenerate': {
+    methods: ["POST"]
+    pattern: '/developers/keys/:id/regenerate'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['regenerate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['regenerate']>>>
+    }
+  }
+  'developers.keys.destroy': {
+    methods: ["DELETE"]
+    pattern: '/developers/keys/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/controllers/developer_controller').default['destroy']>>>
+    }
+  }
   'event.index': {
     methods: ["GET","HEAD"]
     pattern: '/events'
@@ -593,6 +641,78 @@ export interface Registry {
       query: {}
       response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/giveaway_controller').default['deleteParticipant']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/giveaway_controller').default['deleteParticipant']>>>
+    }
+  }
+  'staff.api_keys.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/staff/api-keys'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['index']>>>
+    }
+  }
+  'staff.api_keys.update': {
+    methods: ["PUT"]
+    pattern: '/staff/api-keys/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#staff/validators/api_key_validator').updateApiKeyFormValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#staff/validators/api_key_validator').updateApiKeyFormValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'staff.api_keys.destroy': {
+    methods: ["DELETE"]
+    pattern: '/staff/api-keys/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['destroy']>>>
+    }
+  }
+  'staff.api_keys.approve': {
+    methods: ["POST"]
+    pattern: '/staff/api-keys/:id/approve'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#staff/validators/api_key_validator').approveApiKeyFormValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#staff/validators/api_key_validator').approveApiKeyFormValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['approve']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['approve']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'staff.api_keys.reject': {
+    methods: ["POST"]
+    pattern: '/staff/api-keys/:id/reject'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#staff/validators/api_key_validator').rejectApiKeyFormValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#staff/validators/api_key_validator').rejectApiKeyFormValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['reject']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['reject']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'staff.api_keys.revoke': {
+    methods: ["POST"]
+    pattern: '/staff/api-keys/:id/revoke'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['revoke']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#app/staff/controllers/api_key_controller').default['revoke']>>>
     }
   }
   'event_stream': {

@@ -180,6 +180,30 @@ const routes = {
     tokens: [{"old":"/logout","type":0,"val":"logout","end":""}],
     types: placeholder as Registry['auth.logout']['types'],
   },
+  'developers.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/developers',
+    tokens: [{"old":"/developers","type":0,"val":"developers","end":""}],
+    types: placeholder as Registry['developers.index']['types'],
+  },
+  'developers.keys.create': {
+    methods: ["POST"],
+    pattern: '/developers/keys',
+    tokens: [{"old":"/developers/keys","type":0,"val":"developers","end":""},{"old":"/developers/keys","type":0,"val":"keys","end":""}],
+    types: placeholder as Registry['developers.keys.create']['types'],
+  },
+  'developers.keys.regenerate': {
+    methods: ["POST"],
+    pattern: '/developers/keys/:id/regenerate',
+    tokens: [{"old":"/developers/keys/:id/regenerate","type":0,"val":"developers","end":""},{"old":"/developers/keys/:id/regenerate","type":0,"val":"keys","end":""},{"old":"/developers/keys/:id/regenerate","type":1,"val":"id","end":""},{"old":"/developers/keys/:id/regenerate","type":0,"val":"regenerate","end":""}],
+    types: placeholder as Registry['developers.keys.regenerate']['types'],
+  },
+  'developers.keys.destroy': {
+    methods: ["DELETE"],
+    pattern: '/developers/keys/:id',
+    tokens: [{"old":"/developers/keys/:id","type":0,"val":"developers","end":""},{"old":"/developers/keys/:id","type":0,"val":"keys","end":""},{"old":"/developers/keys/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['developers.keys.destroy']['types'],
+  },
   'event.index': {
     methods: ["GET","HEAD"],
     pattern: '/events',
@@ -299,6 +323,42 @@ const routes = {
     pattern: '/staff/giveaways/:id/participants/:participantId',
     tokens: [{"old":"/staff/giveaways/:id/participants/:participantId","type":0,"val":"staff","end":""},{"old":"/staff/giveaways/:id/participants/:participantId","type":0,"val":"giveaways","end":""},{"old":"/staff/giveaways/:id/participants/:participantId","type":1,"val":"id","end":""},{"old":"/staff/giveaways/:id/participants/:participantId","type":0,"val":"participants","end":""},{"old":"/staff/giveaways/:id/participants/:participantId","type":1,"val":"participantId","end":""}],
     types: placeholder as Registry['giveaway.delete_participant']['types'],
+  },
+  'staff.api_keys.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/staff/api-keys',
+    tokens: [{"old":"/staff/api-keys","type":0,"val":"staff","end":""},{"old":"/staff/api-keys","type":0,"val":"api-keys","end":""}],
+    types: placeholder as Registry['staff.api_keys.index']['types'],
+  },
+  'staff.api_keys.update': {
+    methods: ["PUT"],
+    pattern: '/staff/api-keys/:id',
+    tokens: [{"old":"/staff/api-keys/:id","type":0,"val":"staff","end":""},{"old":"/staff/api-keys/:id","type":0,"val":"api-keys","end":""},{"old":"/staff/api-keys/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['staff.api_keys.update']['types'],
+  },
+  'staff.api_keys.destroy': {
+    methods: ["DELETE"],
+    pattern: '/staff/api-keys/:id',
+    tokens: [{"old":"/staff/api-keys/:id","type":0,"val":"staff","end":""},{"old":"/staff/api-keys/:id","type":0,"val":"api-keys","end":""},{"old":"/staff/api-keys/:id","type":1,"val":"id","end":""}],
+    types: placeholder as Registry['staff.api_keys.destroy']['types'],
+  },
+  'staff.api_keys.approve': {
+    methods: ["POST"],
+    pattern: '/staff/api-keys/:id/approve',
+    tokens: [{"old":"/staff/api-keys/:id/approve","type":0,"val":"staff","end":""},{"old":"/staff/api-keys/:id/approve","type":0,"val":"api-keys","end":""},{"old":"/staff/api-keys/:id/approve","type":1,"val":"id","end":""},{"old":"/staff/api-keys/:id/approve","type":0,"val":"approve","end":""}],
+    types: placeholder as Registry['staff.api_keys.approve']['types'],
+  },
+  'staff.api_keys.reject': {
+    methods: ["POST"],
+    pattern: '/staff/api-keys/:id/reject',
+    tokens: [{"old":"/staff/api-keys/:id/reject","type":0,"val":"staff","end":""},{"old":"/staff/api-keys/:id/reject","type":0,"val":"api-keys","end":""},{"old":"/staff/api-keys/:id/reject","type":1,"val":"id","end":""},{"old":"/staff/api-keys/:id/reject","type":0,"val":"reject","end":""}],
+    types: placeholder as Registry['staff.api_keys.reject']['types'],
+  },
+  'staff.api_keys.revoke': {
+    methods: ["POST"],
+    pattern: '/staff/api-keys/:id/revoke',
+    tokens: [{"old":"/staff/api-keys/:id/revoke","type":0,"val":"staff","end":""},{"old":"/staff/api-keys/:id/revoke","type":0,"val":"api-keys","end":""},{"old":"/staff/api-keys/:id/revoke","type":1,"val":"id","end":""},{"old":"/staff/api-keys/:id/revoke","type":0,"val":"revoke","end":""}],
+    types: placeholder as Registry['staff.api_keys.revoke']['types'],
   },
   'event_stream': {
     methods: ["GET","HEAD"],

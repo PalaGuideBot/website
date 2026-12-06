@@ -15,6 +15,7 @@ declare module '@adonisjs/inertia/types' {
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.tsx'))['default']>
     'auth/profile': ExtractProps<(typeof import('../../inertia/pages/auth/profile.tsx'))['default']>
     'changelog': ExtractProps<(typeof import('../../inertia/pages/changelog.tsx'))['default']>
+    'developers/index': ExtractProps<(typeof import('../../inertia/pages/developers/index.tsx'))['default']>
     'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.tsx'))['default']>
     'errors/server_error': ExtractProps<(typeof import('../../inertia/pages/errors/server_error.tsx'))['default']>
     'errors/unauthorized': ExtractProps<(typeof import('../../inertia/pages/errors/unauthorized.tsx'))['default']>
@@ -47,6 +48,9 @@ declare module '@adonisjs/inertia/types' {
     'leaderboard/stores/use_puzzle_store': ExtractProps<(typeof import('../../inertia/pages/leaderboard/stores/use_puzzle_store.ts'))['default']>
     'leaderboard/trixium/index': ExtractProps<(typeof import('../../inertia/pages/leaderboard/trixium/index.tsx'))['default']>
     'privacy': ExtractProps<(typeof import('../../inertia/pages/privacy.tsx'))['default']>
+    'staff/api_keys/api_key_dialogs': ExtractProps<(typeof import('../../inertia/pages/staff/api_keys/api_key_dialogs.tsx'))['default']>
+    'staff/api_keys/columns': ExtractProps<(typeof import('../../inertia/pages/staff/api_keys/columns.tsx'))['default']>
+    'staff/api_keys/index': ExtractProps<(typeof import('../../inertia/pages/staff/api_keys/index.tsx'))['default']>
     'staff/components/api_database_evolution_card': ExtractProps<(typeof import('../../inertia/pages/staff/components/api_database_evolution_card.tsx'))['default']>
     'staff/components/api_latest_players_card': ExtractProps<(typeof import('../../inertia/pages/staff/components/api_latest_players_card.tsx'))['default']>
     'staff/components/api_stats_endpoints_card': ExtractProps<(typeof import('../../inertia/pages/staff/components/api_stats_endpoints_card.tsx'))['default']>
